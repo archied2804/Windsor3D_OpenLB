@@ -1,0 +1,5 @@
+# Build artifacts and run output (source/scripts only are tracked).
+# *.o, *.d, *.dat are already ignored by the repo-root .gitignore.
+/windsor3d
+/tmp/
+_TESTING.md
