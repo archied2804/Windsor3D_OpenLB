@@ -143,7 +143,7 @@ struct WindsorParams {
   // to each stage). CHECKPOINT_NAME also names the VTK series.
   std::string CHECKPOINT_NAME   = "windsor3d";
   std::string LOAD_CHECKPOINT   = "";       // empty = cold start
-  T           CHECKPOINT_ITER_T = 0.0;      // 0 = only final save
+  T           CHECKPOINT_ITER_T = 0.0;      // >0 periodic+final; 0 final only; <0 none
   T           RESTART_PHYS_T    = 0.0;      // elapsed time before this stage
 
   // Refinement region (L1 box)
@@ -856,5 +856,9 @@ void simulate(SuperLattice<T,DESCRIPTOR>& sLatticeCoarse,
   timer.stop();
   timer.printSummary();
 
-  saveCheckpoint("final");
+  if (params.CHECKPOINT_ITER_T >= T(0)) {
+    saveCheckpoint("final");
+  } else {
+    clout << "checkpoint disabled (CHECKPOINT_ITER_T<0): no final save" << std::endl;
+  }
 }

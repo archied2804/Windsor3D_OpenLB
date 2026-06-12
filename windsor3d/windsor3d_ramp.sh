@@ -13,7 +13,9 @@ cd "$(dirname "$0")"
 REY=(   100000   300000  1000000  2900000 )   # --REYNOLDS
 UBEG=(  0.0      1.0      1.0      1.0     )   # --U_FRACTION_BEGIN
 UEND=(  1.0      1.0      1.0      1.0     )   # --U_FRACTION_END
-MAXT=(  0.10     0.10     0.10     0.30    )   # --MAX_PHYS_T (this stage)
+# One domain flow-through is ~0.275 s (11 m @ 40 m/s); give the wake a couple of
+# flow-throughs to develop between Re jumps, and the final stage longer to settle.
+MAXT=(  0.30     0.40     0.50     0.80    )   # --MAX_PHYS_T (this stage)
 
 NAME=windsor3d
 NSTAGE=${#REY[@]}
